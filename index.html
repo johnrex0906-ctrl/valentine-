@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💘 Valentine 💘</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+  }
+
+  .box {
+    background: #fff0f5;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 300px;
+  }
+
+  h1 {
+    color: #ff1493;
+    font-size: 24px;
+  }
+
+  .emoji {
+    font-size: 40px;
+  }
+
+  button {
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #ff69b4;
+    color: white;
+    font-size: 18px;
+  }
+
+  #no {
+    background: #d3d3d3;
+    color: black;
+    font-size: 18px;
+  }
+
+  .heart {
+    font-size: 80px;
+    margin-top: 20px;
+  }
+
+  .message {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #ff1493;
+  }
+</style>
+</head>
+
+<body>
+<div class="box" id="box">
+  <div class="emoji">💘🥰💖</div>
+  <h1>Can you be my Valentine?</h1>
+
+  <button id="yes" onclick="yesClicked()">Yes 💕</button>
+  <button id="no" onclick="noClicked()">No 🙃</button>
+</div>
+
+<script>
+let noCount = 0;
+
+function noClicked() {
+  noCount++;
+
+  let yesBtn = document.getElementById("yes");
+  let noBtn = document.getElementById("no");
+
+  yesBtn.style.fontSize = (18 + noCount * 10) + "px";
+  yesBtn.style.padding = (10 + noCount * 5) + "px " + (20 + noCount * 10) + "px";
+
+  noBtn.style.fontSize = (18 - noCount * 3) + "px";
+  noBtn.style.padding = (10 - noCount * 2) + "px " + (20 - noCount * 4) + "px";
+
+  if (noCount >= 1) {
+    noBtn.innerHTML = "Please baby 🥺";
+  }
+
+  if (noCount >= 3) {
+    noBtn.disabled = true;
+    noBtn.style.opacity = 0.5;
+  }
+}
+
+function yesClicked() {
+  document.getElementById("box").innerHTML = `
+    <div class="heart">❤️</div>
+    <div class="message">
+      hii babyy happy valentines day babyy,<br><br>
+      I know nd ta mayo ka kitaay but still love love man taka japon<br>
+      and I will love you forever 💕
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
